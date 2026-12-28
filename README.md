@@ -150,7 +150,7 @@ npm run typecheck
    - `minor`: 機能追加（1.0.0より前は、互換性が壊れる変更も含む）
    - `major`: 互換性が壊れる変更
 2. `main`にマージすると、バージョンを上げるPR「Version Packages」が自動で作成・更新されます
-3. そのPRをマージすると、npmへの公開とタグ・GitHubリリースの作成が行われます
+3. そのPRで「Approve workflows to run」を押してCIを実行し、成功したらマージします。npmへの公開とタグ・GitHubリリースの作成が行われます
 
 ## ライセンス
 
