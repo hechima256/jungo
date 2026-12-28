@@ -8,11 +8,11 @@
  * - 石が多い方が勝ち
  * - 自殺手は禁止
  *
- * @module jungo-core-lib
+ * @module jungo
  *
  * @example
  * ```ts
- * import { createGame, playMove } from 'jungo-core-lib';
+ * import { createGame, playMove } from 'jungo';
  *
  * // 9路盤でゲームを作成
  * const game = createGame(9);

@@ -26,37 +26,37 @@ npm install jungo
 ## 基本的な使い方
 
 ```typescript
-import { createGame, playMove } from 'jungo';
+import { createGame, playMove } from "jungo";
 
 // 9x9の盤面でゲームを開始
 const initialState = createGame(9);
 
 // 黒が(2, 3)に着手
 const result1 = playMove(initialState, {
-  type: 'play',
-  position: { x: 2, y: 3 }
+  type: "play",
+  position: { x: 2, y: 3 },
 });
 
 if (result1.success) {
-  console.log('着手成功');
+  console.log("着手成功");
   const newState = result1.state;
-  
+
   // 白が(3, 3)に着手
   const result2 = playMove(newState, {
-    type: 'play',
-    position: { x: 3, y: 3 }
+    type: "play",
+    position: { x: 3, y: 3 },
   });
-  
+
   if (result2.success) {
-    console.log('白の着手成功');
+    console.log("白の着手成功");
   }
 }
 
 // パス
-const passResult = playMove(initialState, { type: 'pass' });
+const passResult = playMove(initialState, { type: "pass" });
 
 // 投了
-const resignResult = playMove(initialState, { type: 'resign' });
+const resignResult = playMove(initialState, { type: "resign" });
 ```
 
 ## API仕様
@@ -66,9 +66,11 @@ const resignResult = playMove(initialState, { type: 'resign' });
 新しいゲームを作成します。
 
 **パラメータ:**
+
 - `size`: 盤面のサイズ（例: 5, 7, 9）
 
 **戻り値:**
+
 - 初期化された`GameState`オブジェクト
 
 ### `playMove(state: GameState, move: Move): MoveResult`
@@ -76,10 +78,12 @@ const resignResult = playMove(initialState, { type: 'resign' });
 着手を実行し、新しいゲーム状態を返します。
 
 **パラメータ:**
+
 - `state`: 現在のゲーム状態
 - `move`: 実行する着手（`play`、`pass`、`resign`のいずれか）
 
 **戻り値:**
+
 - `MoveResult`: 成功時は新しい`GameState`、失敗時はエラー情報を含むオブジェクト
 
 **着手のタイプ:**
@@ -96,6 +100,7 @@ const resignResult = playMove(initialState, { type: 'resign' });
 ```
 
 **エラーの種類:**
+
 - `invalid_position`: 盤面外の座標
 - `occupied`: すでに石が置かれている
 - `suicide`: 自殺手（置いた瞬間に取られる手）
@@ -141,4 +146,5 @@ npm run typecheck
 [MITライセンス](./LICENSE)
 
 ## Todo
+
 [TODO.md](./TODO.md)

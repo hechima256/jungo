@@ -6,19 +6,20 @@ import { createBoardFromString, createGameFromBoard } from "./helpers.js";
 describe("createGame", () => {
   describe("正常系", () => {
     describe("盤面サイズの検証", () => {
-      it.each([
-        2, 3, 7, 19,
-      ])("Given: %d路盤を指定 / When: ゲームを作成 / Then: 指定サイズの盤面が作成される", (size) => {
-        // Arrange - 準備は不要（引数として渡すのみ）
+      it.each([2, 3, 7, 19])(
+        "Given: %d路盤を指定 / When: ゲームを作成 / Then: 指定サイズの盤面が作成される",
+        (size) => {
+          // Arrange - 準備は不要（引数として渡すのみ）
 
-        // Act - 実行
-        const game = createGame(size);
+          // Act - 実行
+          const game = createGame(size);
 
-        // Assert - 検証
-        expect(game.size).toBe(size);
-        expect(game.board).toHaveLength(size);
-        expect(game.board[0]).toHaveLength(size);
-      });
+          // Assert - 検証
+          expect(game.size).toBe(size);
+          expect(game.board).toHaveLength(size);
+          expect(game.board[0]).toHaveLength(size);
+        }
+      );
     });
 
     describe("初期状態の検証", () => {
@@ -87,26 +88,25 @@ describe("createGame", () => {
 
   describe("異常系", () => {
     describe("不正な盤面サイズの検証", () => {
-      it.each([
-        1, 0, -1,
-      ])("Given: 盤面サイズに%dを指定 / When: ゲームを作成 / Then: Invalid board sizeエラーが発生", (size) => {
-        // Arrange - 準備は不要
+      it.each([1, 0, -1])(
+        "Given: 盤面サイズに%dを指定 / When: ゲームを作成 / Then: Invalid board sizeエラーが発生",
+        (size) => {
+          // Arrange - 準備は不要
 
-        // Act & Assert
-        expect(() => createGame(size)).toThrow("Invalid board size");
-      });
+          // Act & Assert
+          expect(() => createGame(size)).toThrow("Invalid board size");
+        }
+      );
 
-      it.each([
-        4.5,
-        -2.1,
-        NaN,
-        Infinity,
-      ])("Given: 盤面サイズに%sを指定 / When: ゲームを作成 / Then: Must be an integerエラーが発生", (size) => {
-        // Arrange - 準備は不要
+      it.each([4.5, -2.1, NaN, Infinity])(
+        "Given: 盤面サイズに%sを指定 / When: ゲームを作成 / Then: Must be an integerエラーが発生",
+        (size) => {
+          // Arrange - 準備は不要
 
-        // Act & Assert
-        expect(() => createGame(size)).toThrow("Must be an integer");
-      });
+          // Act & Assert
+          expect(() => createGame(size)).toThrow("Must be an integer");
+        }
+      );
     });
   });
 });
@@ -371,6 +371,25 @@ describe("playMove - エラーケース", () => {
         expect(result.error).toBe("invalid_position");
       }
     });
+
+    it.each([
+      { x: 1.5, y: 1 },
+      { x: 1, y: 1.5 },
+      { x: Number.NaN, y: 1 },
+      { x: 1, y: Number.NaN },
+    ])(
+      "Given: 初期状態の9路盤 / When: 整数でない座標($x,$y)に打つ / Then: invalid_positionエラーが返される",
+      (position) => {
+        // Arrange
+        const game = createGame(9);
+
+        // Act
+        const result = playMove(game, { type: "play", position });
+
+        // Assert
+        expect(result).toEqual({ success: false, error: "invalid_position" });
+      }
+    );
   });
 
   describe("着手禁止エラー", () => {
