@@ -141,6 +141,17 @@ npm run format
 npm run typecheck
 ```
 
+### リリース
+
+バージョンと変更履歴は[Changesets](https://changesets.dev)で管理しています。`package.json`のバージョンやタグは手で書き換えません。
+
+1. 公開が必要な変更には、`npm run changeset`で変更メモ（`.changeset/*.md`）を作り、同じPRに含めます
+   - `patch`: バグ修正
+   - `minor`: 機能追加（1.0.0より前は、互換性が壊れる変更も含む）
+   - `major`: 互換性が壊れる変更
+2. `main`にマージすると、バージョンを上げるPR「Version Packages」が自動で作成・更新されます
+3. そのPRをマージすると、npmへの公開とタグ・GitHubリリースの作成が行われます
+
 ## ライセンス
 
 [MITライセンス](./LICENSE)
