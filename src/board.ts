@@ -25,7 +25,7 @@ export function createEmptyBoard(size: number): Cell[][] {
  * 座標が盤面内かどうかを検証します。
  *
  * 着手や座標アクセスの前に、座標の有効性を確認するために使用します。
- * 0-indexedの座標系を使用しているため、有効な範囲は0以上size未満です。
+ * 0-indexedの座標系を使用しているため、有効な範囲は0以上size未満の整数です。
  *
  * @internal
  * @param size - 盤面のサイズ
@@ -41,7 +41,14 @@ export function createEmptyBoard(size: number): Cell[][] {
  * ```
  */
 export function isValidPosition(size: number, position: Position): boolean {
-  return position.x >= 0 && position.x < size && position.y >= 0 && position.y < size;
+  return (
+    Number.isInteger(position.x) &&
+    Number.isInteger(position.y) &&
+    position.x >= 0 &&
+    position.x < size &&
+    position.y >= 0 &&
+    position.y < size
+  );
 }
 
 /**
